@@ -55,12 +55,9 @@ def readVocs(corpus, corpus_name):
     # combine every two lines into pairs and normalize
     with open(corpus) as f:
         content = f.readlines()
-    # import gzip
-    # content = gzip.open(corpus, 'rt')
     lines = [x.strip() for x in content]
     it = iter(lines)
-    # pairs = [[normalizeString(x), normalizeString(next(it))] for x in it]
-    pairs = [[x, next(it)] for x in it]
+    pairs = [[normalizeString(x), normalizeString(next(it))] for x in it]
 
     voc = Voc(corpus_name)
     return voc, pairs
@@ -104,6 +101,6 @@ def loadPrepareData(corpus):
             os.path.join(save_dir, "training_data", corpus_name, "pairs.tar")
         )
     except FileNotFoundError:
-        print("Saved data not found, start preparing trianing data ...")
+        print("Saved data not found, preparing training data ...")
         voc, pairs = prepareData(corpus, corpus_name)
     return voc, pairs

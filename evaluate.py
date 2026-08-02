@@ -11,8 +11,12 @@ device = torch.device("cuda" if USE_CUDA else "cpu")
 
 class Sentence:
     def __init__(
-        self, decoder_hidden, last_idx=SOS_token, sentence_idxes=[], sentence_scores=[]
+        self, decoder_hidden, last_idx=SOS_token, sentence_idxes=None, sentence_scores=None
     ):
+        if sentence_idxes is None:
+            sentence_idxes = []
+        if sentence_scores is None:
+            sentence_scores = []
         if len(sentence_idxes) != len(sentence_scores):
             raise ValueError("length of indexes and scores should be the same")
         self.decoder_hidden = decoder_hidden
